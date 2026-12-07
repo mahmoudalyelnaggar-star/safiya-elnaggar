@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="دعوة عقد قران صفية والنجار">
+<meta property="og:description" content="الجمعة ٢٩ أكتوبر ٢٠٢٧ – القاهرة">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1e6mzcogGdCiegIG9bjwMdCLG1_Nv-Htj&sz=w600">
+<meta property="og:type" content="website">
+<title>دعوة عقد قران صفية والنجار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, Egyptian katb kitab
+   IDEA: the printed card itself, now with the guest's name and a reply slip
+   PICTURE: the full card, filling the phone screen
+   COLOUR and TYPE: paper cream, deep green, leaf gold; Amiri + Aref Ruqaa
+   LAYOUT: card on top, two reply buttons under it */
+:root{color-scheme:light;--bg:#EFEBDD;--ink:#2E5E47;--gold:#A9834C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+.gold{background:linear-gradient(100deg,#9C7438 0%,#D9B877 35%,#F3E2B3 50%,#C9A35E 65%,#9C7438 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.card{width:min(100vw,calc((100svh - 150px) * 768 / 1376),520px);aspect-ratio:768/1376;background:url(https://drive.google.com/thumbnail?id=1p7WRc7UWCSCyYjXu50dAokLiIgccmVV5&sz=w1600) center/cover no-repeat;position:relative;container-type:inline-size;box-shadow:0 10px 40px rgba(60,50,20,.18)}
+.det{position:absolute;top:59.6%;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.05cqw}
+.det p{margin:0}
+.lead{font-size:2.75cqw;line-height:1.5;color:#3B6B52}
+.name{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:4.6cqw;line-height:1.3;padding-inline:20cqw}
+.date{display:flex;align-items:center;gap:2.3cqw;margin-top:.6cqw}
+.date span{width:14cqw;padding:1cqw 0;border-block:1px solid #B8935A;font-size:3cqw;font-weight:700}
+.date b{font-family:'Aref Ruqaa',serif;font-size:8cqw;line-height:1.1}
+.yr{font-size:3.3cqw;font-weight:700;letter-spacing:.8cqw;margin-top:-1cqw}
+.at{font-size:2.7cqw;line-height:1.45}
+.at strong{display:block}
+</style>
+<main class="card" aria-label="بطاقة الدعوة">
+  <div class="det">
+    <p class="lead">بكل الحب والسرور ندعو حضرتك</p>
+    <p class="name gold" id="gname">ضيفنا العزيز</p>
+    <p class="lead">لمشاركتنا فرحتنا بعقد القران</p>
+    <div class="date"><span>الجمعة</span><b class="gold">٢٩</b><span>أكتوبر</span></div>
+    <div class="yr gold">٢٠٢٧</div>
+    <p class="at">عقب صلاة [العصر]<strong>مسجد [اسم المسجد]</strong>القاهرة</p>
+  </div>
+</main>
+
+<style>
+.reply{width:min(100vw,520px);padding:16px 18px 22px;display:flex;flex-direction:column;gap:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:52px;border-radius:999px;font:700 18px/1 'Amiri',serif;cursor:pointer;border:1.5px solid #B8935A;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid #2E5E47;outline-offset:2px}
+.yes{background:linear-gradient(100deg,#B08A4E,#E2C688 50%,#B08A4E);color:#2B2414}
+.no{background:#FBF8EF;color:var(--ink)}
+.count{display:none;flex-direction:column;gap:8px;align-items:center}
+.count.on{display:flex}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{width:48px;height:48px;border-radius:50%;border:1.5px solid #B8935A;background:#FBF8EF;color:var(--ink);font:700 18px 'Amiri',serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#2E5E47;color:#fff;border-color:#2E5E47}
+.done{display:none;text-align:center;padding:14px;border-radius:16px;background:#FBF8EF;border:1px solid #D9C69B;font-size:19px}
+.done.on{display:block}
+.note{font-size:13px;color:#6B6450;text-align:center;margin:0}
+</style>
+<section class="reply" aria-label="تأكيد الحضور">
+  <div class="btns" id="btns">
+    <button class="btn yes" id="yes" type="button">سأحضر بإذن الله</button>
+    <button class="btn no" id="no" type="button">أعتذر عن الحضور</button>
+  </div>
+  <div class="count" id="count">
+    <span>كم شخص معك (بما فيهم أنت)؟</span>
+    <div class="chips" id="chips"></div>
+    <button class="btn yes" id="send" type="button" style="width:100%">تأكيد</button>
+  </div>
+  <div class="done" id="done" role="status"></div>
+</section>
+
+<script>
+{
+  // Google Form connection: fill these three once the form exists
+  const FORM='';            // e.g. https://docs.google.com/forms/d/e/XXXX/formResponse
+  const E_NAME='', E_ANS='', E_COUNT='';   // e.g. entry.123456
+  const $=id=>document.getElementById(id);
+  const decode=g=>{try{const b=atob(g.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))).trim()}catch(e){return ''}};
+  const g=new URLSearchParams(location.search).get('g')||'';
+  const guest=decode(g).slice(0,60);
+  $('gname').textContent=guest?'حضرة / '+guest:'ضيفنا العزيز';
+  let n=1;
+  const chips=[1,2,3,4,5];
+  const drawChips=()=>{$('chips').innerHTML=chips.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===n}">${c===5?'+5':c}</button>`).join('')};
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;n=+b.dataset.c;drawChips()});
+  const send=(ans,count)=>{
+    if(!FORM)return;
+    const d=new URLSearchParams();d.append(E_NAME,guest||'بدون اسم');d.append(E_ANS,ans);if(E_COUNT)d.append(E_COUNT,String(count));
+    fetch(FORM,{method:'POST',mode:'no-cors',body:d}).catch(()=>{});
+  };
+  const finish=msg=>{$('btns').style.display='none';$('count').classList.remove('on');$('done').textContent=msg;$('done').classList.add('on')};
+  $('yes').addEventListener('click',()=>{$('btns').style.display='none';drawChips();$('count').classList.add('on')});
+  $('send').addEventListener('click',()=>{send('نعم بإذن الله',n===5?'5+':n);finish('شكراً لك 🤍 تم تأكيد حضورك — في انتظارك يوم ٢٩ أكتوبر')});
+  $('no').addEventListener('click',()=>{send('للأسف لن أتمكن',0);finish('شكراً لردّك 🤍 هتوحشنا، ودعواتك لينا')});
+}
+</script>
+</body>
+</html>
