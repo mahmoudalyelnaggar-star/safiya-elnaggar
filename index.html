@@ -26,18 +26,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
 <body>
 
 <style>
-.gate{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#EFEBDD;border:0;width:100%;cursor:pointer;font-family:'Amiri',serif;color:#2E5E47;transition:opacity .8s}
-.gate.off{opacity:0;pointer-events:none}
-.seal{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F3E2B3,#C9A35E 55%,#9C7438);box-shadow:0 8px 30px rgba(120,90,40,.35);font-family:'Aref Ruqaa',serif;font-size:30px;color:#3A2C12;animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.06)}}
-.gate small{font-size:20px}
 .mute{position:fixed;top:12px;left:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:1.5px solid #B8935A;background:#FBF8EF;color:#2E5E47;display:none;place-items:center;cursor:pointer}
 .mute.on{display:grid}
 </style>
-<button class="gate" id="gate" type="button" aria-label="افتح الدعوة">
-  <span class="seal">ص ♡ ن</span>
-  <small>اضغط لفتح الدعوة</small>
-</button>
 <button class="mute" id="mute" type="button" aria-label="إيقاف الموسيقى"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 
@@ -119,10 +110,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
   $('send').addEventListener('click',()=>{send('نعم بإذن الله',n===5?'5+':n);finish('شكراً لك 🤍 تم تأكيد حضورك — في انتظارك يوم ٢٩ أكتوبر')});
   $('no').addEventListener('click',()=>{send('للأسف لن أتمكن',0);finish('شكراً لردّك 🤍 هتوحشنا، ودعواتك لينا')});
   const au=$('music');
-  $('gate').addEventListener('click',()=>{
-    $('gate').classList.add('off');
-    au.volume=0;au.play().then(()=>{$('mute').classList.add('on');let v=0;const t=setInterval(()=>{v=Math.min(.8,v+.05);au.volume=v;if(v>=.8)clearInterval(t)},150)}).catch(()=>{});
-  });
+  const start=e=>{if(e.target.closest&&e.target.closest('#mute'))return;document.removeEventListener('pointerdown',start);document.removeEventListener('touchstart',start);
+    if(!au.paused)return;au.volume=0;au.play().then(()=>{$('mute').classList.add('on');let v=0;const t=setInterval(()=>{v=Math.min(.8,v+.05);au.volume=v;if(v>=.8)clearInterval(t)},150)}).catch(()=>{});};
+  document.addEventListener('pointerdown',start);document.addEventListener('touchstart',start,{passive:true});
+  au.play().then(()=>$('mute').classList.add('on')).catch(()=>{});
   $('mute').addEventListener('click',()=>{au.muted=!au.muted;$('wave').style.display=au.muted?'none':'';$('mute').setAttribute('aria-label',au.muted?'تشغيل الموسيقى':'إيقاف الموسيقى')});
 }
 </script>
