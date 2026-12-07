@@ -79,11 +79,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
     <button class="btn yes" id="yes" type="button">سأحضر بإذن الله</button>
     <button class="btn no" id="no" type="button">أعتذر عن الحضور</button>
   </div>
-  <div class="count" id="count">
-    <span>كم شخص معك (بما فيهم أنت)؟</span>
-    <div class="chips" id="chips"></div>
-    <button class="btn yes" id="send" type="button" style="width:100%">تأكيد</button>
-  </div>
   <div class="done" id="done" role="status"></div>
 </section>
 
@@ -97,18 +92,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
   const g=new URLSearchParams(location.search).get('g')||'';
   const guest=decode(g).slice(0,60);
   $('gname').textContent=guest?'حضرة / '+guest:'ضيفنا العزيز';
-  let n=1;
-  const chips=[1,2,3,4,5];
-  const drawChips=()=>{$('chips').innerHTML=chips.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===n}">${c===5?'+5':c}</button>`).join('')};
-  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;n=+b.dataset.c;drawChips()});
   const send=(ans,count)=>{
     if(!FORM)return;
-    const d=new URLSearchParams();d.append(E_NAME,guest||'بدون اسم');d.append(E_ANS,ans);if(E_COUNT)d.append(E_COUNT,String(count));
+    const d=new URLSearchParams();d.append(E_NAME,guest||'بدون اسم');d.append(E_ANS,ans);if(E_COUNT&&count!=='')d.append(E_COUNT,String(count));
     fetch(FORM,{method:'POST',mode:'no-cors',body:d}).catch(()=>{});
   };
-  const finish=msg=>{$('btns').style.display='none';$('count').classList.remove('on');$('done').textContent=msg;$('done').classList.add('on')};
-  $('yes').addEventListener('click',()=>{$('btns').style.display='none';drawChips();$('count').classList.add('on')});
-  $('send').addEventListener('click',()=>{send('نعم بإذن الله',n===5?'5+':n);finish('شكراً لك 🤍 تم تأكيد حضورك — في انتظارك يوم ٢٩ أكتوبر')});
+  const finish=msg=>{$('btns').style.display='none';$('done').textContent=msg;$('done').classList.add('on')};
+  $('yes').addEventListener('click',()=>{send('نعم بإذن الله','');finish('شكراً لك 🤍 تم تأكيد حضورك — في انتظارك يوم ٢٩ أكتوبر')});
   $('no').addEventListener('click',()=>{send('للأسف لن أتمكن',0);finish('شكراً لردّك 🤍 هتوحشنا، ودعواتك لينا')});
   const au=$('music');
   let pending=false;
