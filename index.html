@@ -89,8 +89,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
   const E_NAME='', E_ANS='', E_COUNT='';   // e.g. entry.123456
   const $=id=>document.getElementById(id);
   const decode=g=>{try{const b=atob(g.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))).trim()}catch(e){return ''}};
-  const g=new URLSearchParams(location.search).get('g')||'';
-  const guest=decode(g).slice(0,60);
+  const q=new URLSearchParams(location.search);
+  const guest=((q.get('n')||'').trim()||decode(q.get('g')||'')).slice(0,60);
   $('gname').textContent=guest?'حضرة / '+guest:'ضيفنا العزيز';
   const send=(ans,count)=>{
     if(!FORM)return;
