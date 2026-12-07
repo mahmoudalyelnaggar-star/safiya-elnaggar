@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="دعوة عقد قران صفية والنجار">
+<meta property="og:description" content="الجمعة ٢٩ أكتوبر ٢٠٢٧ – القاهرة">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1e6mzcogGdCiegIG9bjwMdCLG1_Nv-Htj&sz=w600">
+<meta property="og:type" content="website">
+<title>دعوة عقد قران صفية والنجار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, Egyptian katb kitab
+   IDEA: the printed card itself, now with the guest's name and a reply slip
+   PICTURE: the full card, filling the phone screen
+   COLOUR and TYPE: paper cream, deep green, leaf gold; Amiri + Aref Ruqaa
+   LAYOUT: card on top, two reply buttons under it */
+:root{color-scheme:light;--bg:#EFEBDD;--ink:#2E5E47;--gold:#A9834C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+.gold{background:linear-gradient(100deg,#9C7438 0%,#D9B877 35%,#F3E2B3 50%,#C9A35E 65%,#9C7438 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body style="overflow:hidden">
+
+<style>
+.gate{position:fixed;inset:0;z-index:20;border:0;padding:0;margin:0;width:100%;background:radial-gradient(circle at 50% 40%,#F7F3E6,#E6DFCB);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;font-family:'Amiri',serif;color:#2E5E47;transition:opacity .8s,visibility .8s}
+.gate.off{opacity:0;visibility:hidden}
+.env{--w:min(84vw,360px);position:relative;width:var(--w);height:calc(var(--w)*.68);perspective:1200px;animation:pulse 2.2s ease-in-out infinite}
+.gate.open .env{animation:none}
+.env>*{position:absolute;inset:0}
+.e-back{background:#24503C;border-radius:8px;box-shadow:0 18px 40px rgba(40,50,30,.35);z-index:1}
+.e-letter{inset:6% 6% 4%;z-index:2;border-radius:4px;background:#FBF8EF url(https://drive.google.com/thumbnail?id=1p7WRc7UWCSCyYjXu50dAokLiIgccmVV5&sz=w800) top/cover no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s}
+.e-pocket{z-index:3;border-radius:8px;background:linear-gradient(160deg,#3A7558,#2E5E47);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.e-lines{z-index:4;pointer-events:none}
+.e-flap{z-index:5;background:linear-gradient(180deg,#3F7D5F,#336B50);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .6s ease,z-index 0s .3s}
+.e-seal{z-index:6;inset:auto;left:50%;top:58%;width:64px;height:64px;margin:-34px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F3E2B3,#C9A35E 55%,#9C7438);box-shadow:0 4px 12px rgba(60,40,10,.45);font-family:'Aref Ruqaa',serif;font-size:20px;color:#3A2C12;transition:opacity .3s}
+.e-name{z-index:6;inset:auto 0 5% 0;text-align:center;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(var(--w)*.058);color:#E9CF94;text-shadow:0 1px 2px rgba(0,0,0,.35);transition:opacity .3s;padding:0 8%}
+.e-name small{display:block;font-family:'Amiri',serif;font-weight:400;font-size:.62em;color:#D9C08A}
+.gate.open .e-name{opacity:0}
+.spark{position:absolute;left:50%;top:40%;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#FFF4CF,#D9B877 60%,rgba(217,184,119,0));z-index:7;pointer-events:none;animation:spark 1.3s ease-out forwards}
+@keyframes spark{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
+.gate.open .e-flap{transform:rotateX(180deg);z-index:1}
+.gate.open .e-seal{opacity:0}
+.gate.open .e-letter{transform:translateY(-62%)}
+.g-tap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.g-tap b{font-family:'Aref Ruqaa',serif;font-size:30px;color:#8A6A35}
+.gate.open .g-tap{opacity:0;transition:opacity .3s}
+</style>
+<button class="gate" id="gate" type="button" aria-label="اضغط لفتح الدعوة">
+  <span class="env" aria-hidden="true">
+    <span class="e-back"></span>
+    <span class="e-letter"></span>
+    <span class="e-pocket"></span>
+    <svg class="e-lines" viewBox="0 0 100 68" preserveAspectRatio="none"><path d="M0 0 L50 38 L100 0" fill="none" stroke="#C9A35E" stroke-width=".6"/><path d="M0 68 L42 33 M100 68 L58 33" fill="none" stroke="#C9A35E" stroke-width=".4" opacity=".7"/></svg>
+    <span class="e-flap"></span>
+    <span class="e-seal"></span>
+    <span class="e-name" id="ename"></span>
+  </span>
+</button>
+
+<style>
+.mute{position:fixed;top:12px;left:12px;z-index:5;min-width:44px;height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #B8935A;background:#FBF8EF;color:#2E5E47;display:flex;align-items:center;gap:6px;cursor:pointer;font:700 15px 'Amiri',serif;box-shadow:0 4px 14px rgba(60,50,20,.15)}
+.mute.off{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+</style>
+<button class="mute off" id="mute" type="button" aria-label="تشغيل الموسيقى"><span id="mlabel">تشغيل الموسيقى</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+<audio id="music" src="invitation-music.mp3?v=5" loop preload="auto"></audio>
+
+<style>
+.card{width:min(100vw,calc((100svh - 150px) * 768 / 1376),520px);aspect-ratio:768/1376;background:url(https://drive.google.com/thumbnail?id=1p7WRc7UWCSCyYjXu50dAokLiIgccmVV5&sz=w1600) center/cover no-repeat;position:relative;container-type:inline-size;box-shadow:0 10px 40px rgba(60,50,20,.18)}
+.det{position:absolute;top:59.6%;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.05cqw}
+.det p{margin:0}
+.lead{font-size:2.75cqw;line-height:1.5;color:#3B6B52}
+.name{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:4.6cqw;line-height:1.3;padding-inline:20cqw}
+.date{display:flex;align-items:center;gap:2.3cqw;margin-top:.6cqw}
+.date span{width:14cqw;padding:1cqw 0;border-block:1px solid #B8935A;font-size:3cqw;font-weight:700}
+.date b{font-family:'Aref Ruqaa',serif;font-size:8cqw;line-height:1.1}
+.yr{font-size:3.3cqw;font-weight:700;letter-spacing:.8cqw;margin-top:-1cqw}
+.at{font-size:2.7cqw;line-height:1.45}
+.at strong{display:block}
+</style>
+<main class="card" aria-label="بطاقة الدعوة">
+  <div class="det">
+    <p class="lead">بكل الحب والسرور ندعو حضرتك</p>
+    <p class="name gold" id="gname">ضيفنا العزيز</p>
+    <p class="lead">لمشاركتنا فرحتنا بعقد القران</p>
+    <div class="date"><span>الجمعة</span><b class="gold">٢٩</b><span>أكتوبر</span></div>
+    <div class="yr gold">٢٠٢٧</div>
+    <p class="at">عقب صلاة [العصر]<strong>مسجد [اسم المسجد]</strong>القاهرة</p>
+  </div>
+</main>
+
+<style>
+.reply{width:min(100vw,520px);padding:16px 18px 22px;display:flex;flex-direction:column;gap:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:52px;border-radius:999px;font:700 18px/1 'Amiri',serif;cursor:pointer;border:1.5px solid #B8935A;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid #2E5E47;outline-offset:2px}
+.yes{background:linear-gradient(100deg,#B08A4E,#E2C688 50%,#B08A4E);color:#2B2414}
+.no{background:#FBF8EF;color:var(--ink)}
+.count{display:none;flex-direction:column;gap:8px;align-items:center}
+.count.on{display:flex}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{width:48px;height:48px;border-radius:50%;border:1.5px solid #B8935A;background:#FBF8EF;color:var(--ink);font:700 18px 'Amiri',serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#2E5E47;color:#fff;border-color:#2E5E47}
+.done{display:none;text-align:center;padding:14px;border-radius:16px;background:#FBF8EF;border:1px solid #D9C69B;font-size:19px}
+.done.on{display:block}
+.note{font-size:13px;color:#6B6450;text-align:center;margin:0}
+.cd{text-align:center;font-size:17px;color:#3B6B52;margin:0}
+.cd b{font-family:'Aref Ruqaa',serif;font-size:26px;color:#A9834C;margin:0 4px}
+.photos{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:1.5px dashed #B8935A;background:#FBF8EF;color:#2E5E47;font:700 17px/1 'Amiri',serif;text-decoration:none}
+.photos:focus-visible{outline:3px solid #2E5E47;outline-offset:2px}
+</style>
+<section class="reply" aria-label="تأكيد الحضور">
+  <p class="cd" id="cd"></p>
+  <div class="btns" id="btns">
+    <button class="btn yes" id="yes" type="button">سأحضر بإذن الله</button>
+    <button class="btn no" id="no" type="button">أعتذر عن الحضور</button>
+  </div>
+  <div class="done" id="done" role="status"></div>
+  <a class="photos" id="cal" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>أضف الموعد إلى التقويم</a>
+  <a class="photos" href="https://drive.google.com/drive/folders/1vfWGIEZZCHu_gOTQIei06u5DpuAIG-iS" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>شاركونا صوركم من اليوم</a>
+</section>
+
+<script>
+{
+  // Google Form connection: fill these three once the form exists
+  const FORM='';            // e.g. https://docs.google.com/forms/d/e/XXXX/formResponse
+  const E_NAME='', E_ANS='', E_COUNT='';   // e.g. entry.123456
+  const $=id=>document.getElementById(id);
+  const decode=g=>{try{const b=atob(g.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))).trim()}catch(e){return ''}};
+  const q=new URLSearchParams(location.search);
+  const guest=((q.get('n')||'').trim()||decode(q.get('g')||'')).slice(0,60);
+  $('gname').textContent=guest||'ضيفنا العزيز';
+  // name on envelope
+  if(guest){$('ename').innerHTML='';const sm=document.createElement('small');sm.textContent='إلى';$('ename').append(sm,document.createTextNode(guest))}
+  // countdown
+  {const t=new Date(2027,9,29),n=new Date();n.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);
+   if(d>1){$('cd').append('باقي',Object.assign(document.createElement('b'),{textContent:d.toLocaleString('ar-EG')}),'يوم على عقد القران')}
+   else if(d===1){$('cd').textContent='غداً عقد القران 🤍'}else if(d===0){$('cd').textContent='اليوم عقد القران 🤍'}else{$('cd').style.display='none'}}
+  // add to calendar
+  {const title='عقد قران صفية والنجار',loc='القاهرة',det='بكل الحب ندعوكم لمشاركتنا فرحتنا 🤍';
+   const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates=20271029/20271030&details='+encodeURIComponent(det)+'&location='+encodeURIComponent(loc);
+   $('cal').href=g;
+   if(/iPhone|iPad|iPod/.test(navigator.userAgent)){$('cal').addEventListener('click',e=>{try{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SN//AR','BEGIN:VEVENT','UID:safiya-elnaggar-20271029','DTSTAMP:20261207T000000Z','DTSTART;VALUE=DATE:20271029','DTEND;VALUE=DATE:20271030','SUMMARY:'+title,'LOCATION:'+loc,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');e.preventDefault();location.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))}catch(x){}})}}
+  // sparkles
+  const sparkle=()=>{const env=document.querySelector('.env');for(let i=0;i<28;i++){const p=document.createElement('span');p.className='spark';const a=Math.random()*Math.PI*2,r=80+Math.random()*140;p.style.setProperty('--dx',Math.cos(a)*r+'px');p.style.setProperty('--dy',(Math.sin(a)*r-60)+'px');p.style.animationDelay=(Math.random()*.35)+'s';env.append(p)}};
+  const send=(ans,count)=>{
+    if(!FORM)return;
+    const d=new URLSearchParams();d.append(E_NAME,guest||'بدون اسم');d.append(E_ANS,ans);if(E_COUNT&&count!=='')d.append(E_COUNT,String(count));
+    fetch(FORM,{method:'POST',mode:'no-cors',body:d}).catch(()=>{});
+  };
+  const finish=msg=>{$('btns').style.display='none';$('done').textContent=msg;$('done').classList.add('on')};
+  $('yes').addEventListener('click',()=>{send('نعم بإذن الله','');finish('شكراً لك 🤍 تم تأكيد حضورك — في انتظارك يوم ٢٩ أكتوبر')});
+  $('no').addEventListener('click',()=>{send('للأسف لن أتمكن',0);finish('شكراً لردّك 🤍 هتوحشنا، ودعواتك لينا')});
+  const au=$('music');
+  let pending=false;
+  const ui=on=>{$('wave').style.display=on?'':'none';$('mlabel').style.display=on?'none':'';$('mute').classList.toggle('off',!on);$('mute').setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')};
+  const fadeIn=()=>{if(pending)return;pending=true;au.muted=false;au.volume=.3;au.play().then(()=>{pending=false;ui(true);let v=.3;const t=setInterval(()=>{v=Math.min(.9,v+.05);au.volume=v;if(v>=.9)clearInterval(t)},150)}).catch(()=>{pending=false;ui(false)})};
+  const evs=['click','touchend','pointerup','keydown'];
+  const off=()=>evs.forEach(x=>document.removeEventListener(x,start,true));
+  const start=e=>{if(e.target.closest&&e.target.closest('#mute'))return;if(!au.paused){off();return}fadeIn()};
+  evs.forEach(x=>document.addEventListener(x,start,true));
+  au.addEventListener('playing',()=>{off();ui(!au.muted)});
+  ui(false);
+  $('gate').addEventListener('click',()=>{const gt=$('gate');if(gt.classList.contains('open'))return;gt.classList.add('open');setTimeout(sparkle,450);setTimeout(()=>{gt.classList.add('off');document.body.style.overflow=''},1900)});
+  // try to start by itself; phones that block this start on the first touch instead
+  au.volume=.9;au.play().then(()=>ui(true)).catch(()=>{});
+  $('mute').addEventListener('click',()=>{if(pending)return;if(au.paused){fadeIn();return}au.muted=!au.muted;ui(!au.muted)});
+}
+</script>
+</body>
+</html>
