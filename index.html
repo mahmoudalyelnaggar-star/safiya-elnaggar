@@ -110,6 +110,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
   evs.forEach(x=>document.addEventListener(x,start,true));
   au.addEventListener('playing',()=>{off();ui(!au.muted)});
   ui(false);
+  // try to start by itself; phones that block this start on the first touch instead
+  au.volume=.9;au.play().then(()=>ui(true)).catch(()=>{});
   $('mute').addEventListener('click',()=>{if(pending)return;if(au.paused){fadeIn();return}au.muted=!au.muted;ui(!au.muted)});
 }
 </script>
