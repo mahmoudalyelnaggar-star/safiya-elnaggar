@@ -73,6 +73,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
 .done{display:none;text-align:center;padding:14px;border-radius:16px;background:#FBF8EF;border:1px solid #D9C69B;font-size:19px}
 .done.on{display:block}
 .note{font-size:13px;color:#6B6450;text-align:center;margin:0}
+.photos{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:1.5px dashed #B8935A;background:#FBF8EF;color:#2E5E47;font:700 17px/1 'Amiri',serif;text-decoration:none}
+.photos:focus-visible{outline:3px solid #2E5E47;outline-offset:2px}
 </style>
 <section class="reply" aria-label="تأكيد الحضور">
   <div class="btns" id="btns">
@@ -80,6 +82,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
     <button class="btn no" id="no" type="button">أعتذر عن الحضور</button>
   </div>
   <div class="done" id="done" role="status"></div>
+  <a class="photos" href="https://drive.google.com/drive/folders/1vfWGIEZZCHu_gOTQIei06u5DpuAIG-iS" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>شاركونا صوركم من اليوم</a>
 </section>
 
 <script>
