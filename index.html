@@ -91,7 +91,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Amiri',serif
   const decode=g=>{try{const b=atob(g.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))).trim()}catch(e){return ''}};
   const q=new URLSearchParams(location.search);
   const guest=((q.get('n')||'').trim()||decode(q.get('g')||'')).slice(0,60);
-  $('gname').textContent=guest?'حضرة / '+guest:'ضيفنا العزيز';
+  $('gname').textContent=guest||'ضيفنا العزيز';
   const send=(ans,count)=>{
     if(!FORM)return;
     const d=new URLSearchParams();d.append(E_NAME,guest||'بدون اسم');d.append(E_ANS,ans);if(E_COUNT&&count!=='')d.append(E_COUNT,String(count));
